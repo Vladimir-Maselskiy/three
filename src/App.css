@@ -3,38 +3,92 @@
   height: 100%;
 }
 
-.app {
+.layout {
+  display: flex;
+  height: 100vh;
+  color: #f8fafc;
+  background: radial-gradient(circle at 20% 20%, #1f2937 0%, #0f172a 55%, #020617 100%);
+}
+
+.control-panel {
+  width: 280px;
+  padding: 1.5rem;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  color: #f9fafb;
+  gap: 1rem;
 }
 
-.app__header {
-  padding: 1rem 1.5rem;
-  text-align: center;
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(4px);
-  z-index: 1;
-}
-
-.app__header h1 {
+.control-panel h2 {
   margin: 0 0 0.5rem;
-  font-size: 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #38bdf8;
 }
 
-.app__header p {
-  margin: 0;
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.control label {
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
   color: #cbd5f5;
 }
 
-.app__canvas {
-  flex: 1;
-  min-height: 0;
+.control input[type='color'] {
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.app__canvas canvas {
-  width: 100% !important;
-  height: 100% !important;
-  display: block;
+.control input[type='range'] {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+.control select {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.6);
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.control__button {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(56, 189, 248, 0.6);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control__button:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.9);
+}
+
+.control__value {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.scene-container {
+  flex: 1;
+  position: relative;
+}
+
+.scene-container canvas {
+  position: absolute;
+  inset: 0;
 }
